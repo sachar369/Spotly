@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Spotly</string>
+    <string name="location_not_found">Fehler beim Laden des Standortes</string>
+    <string name="unknown_error">Unbekannter Fehler</string>
+    <string name="location_permission_denied">Die Zugriffserlaubnis auf den Standort wurde abgelehnt</string>
+    <string name="request_location_permission_text">Damit die App zuverlässig läuft, muss der Standort Zugriff angefordert werden</string>
+    <string name="request_location_permission_button_text">Standort Zugriff erlauben</string>
+    <string name="loading_text">Laden…</string>
+    <string name="wikipedia_api_error">Es gab ein Problem mit der Wikipedia API. Bitte versuche es gleich erneut</string>
+    <string name="user_greeting">Hallo, %1$s</string>
+    <string name="places_you_might_like">Plätze, die dir gefallen könnten</string>
+    <string name="discover_interesting_locations">Erkunde interessante Orte in deiner Nähe</string>
+    <string name="km_away">%1$.1f km entfernt</string>
+    <string name="m_away">%1$d m entfernt</string>
+    <string name="error_fetching_places">Ein Fehler ist beim Laden der Orte aufgetreten</string>
+
+</resources>
