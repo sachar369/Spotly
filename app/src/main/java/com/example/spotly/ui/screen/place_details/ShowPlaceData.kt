@@ -18,6 +18,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.ErrorOutline
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ElevatedCard
@@ -34,17 +35,21 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import coil3.request.ImageRequest
 import coil3.request.crossfade
+import com.example.spotly.R
 import com.example.spotly.data.model.PreloadedPlaceData
+import com.example.spotly.ui.screen.place_details.viewmodel.WikipediaSummaryUiState
 
 @Composable
-fun ShowPreloadedPlaceData(
+fun ShowPlaceData(
     modifier: Modifier = Modifier,
     preloadedPlaceData: PreloadedPlaceData,
+    wikipediaSummaryUiState: WikipediaSummaryUiState,
     onReturnClicked: () -> Unit = {}
 ) {
     val context = LocalContext.current
@@ -54,6 +59,7 @@ fun ShowPreloadedPlaceData(
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
     ) {
+        // Hero Image Header
         Box(
             modifier = Modifier
                 .fillMaxWidth()
@@ -79,7 +85,7 @@ fun ShowPreloadedPlaceData(
                             Brush.verticalGradient(
                                 colors = listOf(
                                     Color.Transparent,
-                                    MaterialTheme.colorScheme.background.copy(alpha = 0.8f),
+                                    MaterialTheme.colorScheme.background.copy(alpha = 0.85f),
                                     MaterialTheme.colorScheme.background
                                 )
                             )
@@ -101,6 +107,7 @@ fun ShowPreloadedPlaceData(
                 }
             }
 
+            // Back Button Overlay
             Surface(
                 modifier = Modifier
                     .padding(top = 20.dp, start = 16.dp)
@@ -119,7 +126,7 @@ fun ShowPreloadedPlaceData(
             }
         }
 
-        // Details Body
+        // Details Content Body
         Column(
             modifier = Modifier
                 .fillMaxWidth()
@@ -128,26 +135,87 @@ fun ShowPreloadedPlaceData(
         ) {
             // Title
             Text(
-                text = preloadedPlaceData.placeName.ifEmpty { "Beautiful Place" },
+                text = preloadedPlaceData.placeName.ifEmpty { "Ort Details" },
                 style = MaterialTheme.typography.headlineLarge,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.onBackground
             )
 
-
+            // Short Description / Tag
             if (preloadedPlaceData.description.isNotBlank()) {
-                Row(){
+                Surface(
+                    shape = RoundedCornerShape(12.dp),
+                    color = MaterialTheme.colorScheme.secondaryContainer
+                ) {
                     Text(
                         text = preloadedPlaceData.description,
-                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
+                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
                         style = MaterialTheme.typography.bodyMedium,
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                        fontWeight = FontWeight.Medium,
+                        color = MaterialTheme.colorScheme.onSecondaryContainer
                     )
                 }
             }
 
             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+
+            // Dynamic Wikipedia Content
+            when (wikipediaSummaryUiState) {
+                is WikipediaSummaryUiState.Success -> {
+                    ShowWikipediaSummary(wikipediaSummary = wikipediaSummaryUiState.wikipediaSummary)
+                }
+                is WikipediaSummaryUiState.Error -> {
+                    ElevatedCard(
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = RoundedCornerShape(16.dp)
+                    ) {
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(16.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.ErrorOutline,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.error,
+                                modifier = Modifier.size(24.dp)
+                            )
+                            Spacer(modifier = Modifier.width(12.dp))
+                            Text(
+                                text = wikipediaSummaryUiState.error,
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onErrorContainer
+                            )
+                        }
+                    }
+                }
+                is WikipediaSummaryUiState.Loading -> {
+                    ElevatedCard(
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = RoundedCornerShape(16.dp)
+                    ) {
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(20.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            CircularProgressIndicator(
+                                modifier = Modifier.size(24.dp),
+                                strokeWidth = 2.5.dp,
+                                color = MaterialTheme.colorScheme.primary
+                            )
+                            Spacer(modifier = Modifier.width(16.dp))
+                            Text(
+                                text = stringResource(R.string.loading_text),
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                    }
+                }
+            }
         }
     }
 }

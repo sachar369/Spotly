@@ -21,9 +21,10 @@ import coil3.SingletonImageLoader
 import coil3.network.okhttp.OkHttpNetworkFetcherFactory
 import com.example.spotly.data.helper.getAppLanguage
 import com.example.spotly.data.network.api.WikidataTitleApiService
-import com.example.spotly.data.repository.FakeLocationRepository
+import com.example.spotly.data.network.api.WikipediaSummaryApiService
 import com.example.spotly.data.repository.OfflineNearbyPlacesRepository
 import com.example.spotly.data.repository.WikidataTitleRepository
+import com.example.spotly.data.repository.WikipediaSummaryRepository
 
 
 class AppContainer(val context: Context) {
@@ -36,7 +37,6 @@ class AppContainer(val context: Context) {
     }
 
     ///Username
-
     val username = "Sachar"
 
     /*** RETROFIT ***/
@@ -64,27 +64,6 @@ class AppContainer(val context: Context) {
         .addConverterFactory(json.asConverterFactory("application/json".toMediaType()))
         .build()
 
-    /*** OTM ***/
-    val otmApiService: OtmApiService by lazy {
-        otmRetrofit.create(OtmApiService::class.java)
-        }
-
-    /*** WIKIDATA ***/
-
-    /// Wikidata picture (P18)
-    val wikidataPictureApiService: WikidataPictureApiService by lazy {
-        wikidataRetrofit.create(WikidataPictureApiService::class.java)
-    }
-    val wikidataPictureRepository = WikidataPictureRepository(apiService = wikidataPictureApiService)
-
-
-    /// Wikidata title
-    val wikidataTitleApiService: WikidataTitleApiService by lazy {
-        wikidataRetrofit.create(WikidataTitleApiService::class.java)
-    }
-    val wikidataTitleRepository = WikidataTitleRepository(apiService = wikidataTitleApiService)
-
-
     /// Wikipedia REST API
     val wikipediaRetrofit = Retrofit.Builder()
         .baseUrl("https://$appLanguage.wikipedia.org/")
@@ -92,18 +71,33 @@ class AppContainer(val context: Context) {
         .addConverterFactory(json.asConverterFactory("application/json".toMediaType()))
         .build()
 
-    /*** Nearby places repository***/
+    /*** API SERVICES ***/
+    val otmApiService: OtmApiService by lazy {
+        otmRetrofit.create(OtmApiService::class.java)
+        }
 
+    val wikidataPictureApiService: WikidataPictureApiService by lazy {
+        wikidataRetrofit.create(WikidataPictureApiService::class.java)}
+
+    val wikidataTitleApiService: WikidataTitleApiService by lazy {
+        wikidataRetrofit.create(WikidataTitleApiService::class.java)
+    }
+
+    val wikipediaSummaryApiService: WikipediaSummaryApiService by lazy {
+        wikipediaRetrofit.create(WikipediaSummaryApiService::class.java)
+    }
+    /*** Repositories ***/
+
+    val wikidataPictureRepository = WikidataPictureRepository(apiService = wikidataPictureApiService)
+    val wikidataTitleRepository = WikidataTitleRepository(apiService = wikidataTitleApiService)
+    val wikipediaSummaryRepository = WikipediaSummaryRepository(apiService = wikipediaSummaryApiService)
     val nearbyPlacesRepository =
         OtmNearbyPlacesRepository(apiService = otmApiService)
     val nearbyPlacesWithThumbnailRepository = NearbyPlacesWithThumbnailRepository(
         nearbyPlacesRepository = nearbyPlacesRepository,
         wikidataPictureRepository = wikidataPictureRepository,
-        wikidataTitleRepository = wikidataTitleRepository
-    )
+        wikidataTitleRepository = wikidataTitleRepository)
 
-
-    /*** Location ***/
     val fusedLocationClient: FusedLocationProviderClient by lazy {
         LocationServices.getFusedLocationProviderClient(context)
     }

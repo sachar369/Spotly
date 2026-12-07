@@ -22,7 +22,9 @@ object ViewModelProvider {
         initializer {
                 DetailsViewModel(
                     savedStateHandle = createSavedStateHandle(),
-                    appLanguage = spotlyApplication().container.appLanguage
+                    appLanguage = spotlyApplication().container.appLanguage,
+                    wikidataTitleRepository = spotlyApplication().container.wikidataTitleRepository,
+                    wikipediaSummaryRepository = spotlyApplication().container.wikipediaSummaryRepository
                 )
             }
         }
