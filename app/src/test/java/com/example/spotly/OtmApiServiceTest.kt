@@ -30,8 +30,8 @@ class OtmApiServiceTest {
         try {
             // Berlin (lat: 52.52, lon: 13.405)
             val response = apiService.geNearbyPlaces(
-                lat = 52.52,
-                lon = 13.405,
+                lat = 50.036099,
+                lon = 8.112,
                 radius = 1000,
                 apiKey = OTM_API_KEY
             )

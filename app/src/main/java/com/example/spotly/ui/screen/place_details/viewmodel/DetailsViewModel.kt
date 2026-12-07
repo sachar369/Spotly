@@ -50,31 +50,38 @@ class DetailsViewModel(
     suspend fun loadWikipediaSummary() {
         _wikipediaSummaryUiState.update { WikipediaSummaryUiState.Loading }
         if (wikiEntityId.isBlank()) {
-            _wikipediaSummaryUiState.update { WikipediaSummaryUiState.Error("No Wikidata ID available") }
+            _wikipediaSummaryUiState.update { WikipediaSummaryUiState.Error("Keine Wikidata-ID vorhanden") }
             return
         }
         try {
-            val pageTitle = wikidataTitleRepository.getWikidata(
+            val siteKey = "${appLanguage}wiki"
+            val wikiData = wikidataTitleRepository.getWikidata(
                 wikiEntityId = wikiEntityId,
-                language = appLanguage
-            ).entities[wikiEntityId]?.labels?.get(appLanguage)?.value
+                language = appLanguage,
+                sitefilter = siteKey
+            )
+            val entity = wikiData.entities[wikiEntityId]
 
-            if (pageTitle != null) {
+            // Exakten Wikipedia-Artikeltitel aus sitelinks bevorzugen, sonst Fallback auf label
+            val pageTitle = entity?.sitelinks?.get(siteKey)?.title
+                ?: entity?.labels?.get(appLanguage)?.value
+
+            if (!pageTitle.isNullOrBlank()) {
                 try {
                     val wikipediaSummary = wikipediaSummaryRepository.getWikipediaSummary(pageTitle)
                     _wikipediaSummaryUiState.update {
-                        WikipediaSummaryUiState.Success(
-                            wikipediaSummary
-                        )
+                        WikipediaSummaryUiState.Success(wikipediaSummary)
                     }
-                } catch (e: Exception) {
-                    _wikipediaSummaryUiState.update { WikipediaSummaryUiState.Error(e.message.toString()) }
+                } catch (_: Exception) {
+                    _wikipediaSummaryUiState.update {
+                        WikipediaSummaryUiState.Error("Keine Wikipedia-Zusammenfassung verfügbar")
+                    }
                 }
             } else {
-                _wikipediaSummaryUiState.update { WikipediaSummaryUiState.Error("No page title found") }
+                _wikipediaSummaryUiState.update { WikipediaSummaryUiState.Error("Kein Wikipedia-Artikel gefunden") }
             }
-        } catch(e: Exception) {
-            _wikipediaSummaryUiState.update { WikipediaSummaryUiState.Error(e.message.toString()) }
+        } catch (e: Exception) {
+            _wikipediaSummaryUiState.update { WikipediaSummaryUiState.Error(e.message ?: "Fehler beim Laden") }
         }
     }
 }
