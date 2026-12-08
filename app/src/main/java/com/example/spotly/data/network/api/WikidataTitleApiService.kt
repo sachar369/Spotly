@@ -6,7 +6,7 @@ import retrofit2.http.Query
 
 interface WikidataTitleApiService {
     @GET("w/api.php?action=wbgetentities&props=labels|descriptions|sitelinks&format=json")
-    suspend fun getWikidataTitle(
+    suspend fun getWikidata(
         @Query("ids") wikiEntityId: String,
         @Query("languages") language: String = "en",
         @Query("sitefilter") sitefilter: String = "enwiki"

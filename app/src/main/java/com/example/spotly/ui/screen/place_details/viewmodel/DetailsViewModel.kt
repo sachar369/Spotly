@@ -56,19 +56,10 @@ class DetailsViewModel(
             return
         }
         try {
-            val siteKey = "${appLanguage}wiki"
-            val wikiData = wikidataTitleRepository.getWikidata(
-                wikiEntityId = wikiEntityId,
-                language = appLanguage,
-                sitefilter = siteKey
-            )
-            val entity = wikiData.entities[wikiEntityId]
 
-            // Exakten Wikipedia-Artikeltitel aus sitelinks bevorzugen, sonst Fallback auf label
-            val pageTitle = entity?.sitelinks?.get(siteKey)?.title
-                ?: entity?.labels?.get(appLanguage)?.value
+            val pageTitle = wikidataTitleRepository.getTitle(wikiEntityId)
 
-            if (!pageTitle.isNullOrBlank()) {
+            if (pageTitle.isNotBlank()) {
                 try {
                     val wikipediaSummary = wikipediaSummaryRepository.getWikipediaSummary(pageTitle)
                     _wikipediaSummaryUiState.update {

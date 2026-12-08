@@ -12,8 +12,7 @@ class NearbyPlacesWithThumbnailRepository(
 
     suspend fun getNearbyPlacesWithThumbnail(
         longitude: Double,
-        latitude: Double,
-        language: String = "en"): List<NearbyPlaceWithThumbnail> {
+        latitude: Double): List<NearbyPlaceWithThumbnail> {
         val nearbyPlaces = nearbyPlacesRepository.getNearbyPlaces(longitude, latitude)
         val nearbyPlacesWithThumbnail = nearbyPlaces.map { otmApiResponse ->
             val thumbnailUrl = if (otmApiResponse.wikiEntityId.isNotBlank()) {
@@ -30,13 +29,7 @@ class NearbyPlacesWithThumbnailRepository(
             }
             val description: String = if (otmApiResponse.wikiEntityId.isNotBlank()) {
                 try {
-                    val titleResponse = wikidataTitleRepository.getWikidata(
-                        otmApiResponse.wikiEntityId,
-                        language
-                    )
-                    titleResponse.entities[otmApiResponse.wikiEntityId]?.descriptions?.get(language)?.value
-                        ?: titleResponse.entities.values.firstOrNull()?.descriptions?.get(language)?.value
-                        ?: ""
+                    wikidataTitleRepository.getDescription(otmApiResponse.wikiEntityId)
                 } catch (e: Exception) {
                     ""
                 }

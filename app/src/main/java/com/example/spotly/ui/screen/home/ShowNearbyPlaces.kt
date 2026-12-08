@@ -38,12 +38,11 @@ import coil3.compose.AsyncImage
 import coil3.request.ImageRequest
 import coil3.request.crossfade
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import com.example.spotly.R
 import com.example.spotly.data.model.NearbyPlaceWithThumbnail
 
-@OptIn(ExperimentalMaterial3Api::class)
+
 @Composable
 fun ShowNearbyPlaces(
     modifier: Modifier = Modifier,

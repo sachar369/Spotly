@@ -31,7 +31,7 @@ class WikidataTitleApiServiceTest {
             .addConverterFactory(json.asConverterFactory("application/json".toMediaType()))
             .build()
 
-        wikidataTitleRepository = WikidataTitleRepository(wikidataRetrofit.create(WikidataTitleApiService::class.java))
+        wikidataTitleRepository = WikidataTitleRepository(wikidataRetrofit.create(WikidataTitleApiService::class.java), "en")
     }
 
     @Test

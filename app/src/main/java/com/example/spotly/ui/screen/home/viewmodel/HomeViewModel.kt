@@ -16,7 +16,6 @@ import kotlinx.coroutines.launch
 class HomeViewModel(
     val locationRepository: LocationRepository,
     val nearbyPlacesWithThumbnailRepository: NearbyPlacesWithThumbnailRepository,
-    val appLanguage: String,
     val username: String
     ): ViewModel() {
     private val _locationProgressUiState: MutableStateFlow<LocationProgressUiState> =
@@ -34,7 +33,7 @@ class HomeViewModel(
     suspend fun getNearbyPlaces(longitude: Double, latitude: Double) {
         _nearbyPlacesUiState.update { NearbyPlacesUiState.Loading }
         try {
-            val nearbyPlaces = nearbyPlacesWithThumbnailRepository.getNearbyPlacesWithThumbnail(longitude, latitude, appLanguage)
+            val nearbyPlaces = nearbyPlacesWithThumbnailRepository.getNearbyPlacesWithThumbnail(longitude, latitude)
             _nearbyPlacesUiState.update { NearbyPlacesUiState.Success(nearbyPlaces) }
         }
         catch (e: Exception) {

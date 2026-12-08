@@ -15,7 +15,6 @@ object ViewModelProvider {
             HomeViewModel(
                 locationRepository = spotlyApplication().container.locationRepository,
                 nearbyPlacesWithThumbnailRepository = spotlyApplication().container.nearbyPlacesWithThumbnailRepository,
-                appLanguage = spotlyApplication().container.appLanguage,
                 username = spotlyApplication().container.username
             )
         }

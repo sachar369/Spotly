@@ -89,7 +89,9 @@ class AppContainer(val context: Context) {
     /*** Repositories ***/
 
     val wikidataPictureRepository = WikidataPictureRepository(apiService = wikidataPictureApiService)
-    val wikidataTitleRepository = WikidataTitleRepository(apiService = wikidataTitleApiService)
+    val wikidataTitleRepository = WikidataTitleRepository(
+        appLanguage = appLanguage,
+        apiService = wikidataTitleApiService)
     val wikipediaSummaryRepository = WikipediaSummaryRepository(apiService = wikipediaSummaryApiService)
     val nearbyPlacesRepository =
         OtmNearbyPlacesRepository(apiService = otmApiService)

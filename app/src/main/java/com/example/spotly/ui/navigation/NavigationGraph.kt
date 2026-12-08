@@ -35,7 +35,7 @@ fun NavigationGraph() {
                 navArgument(PlaceDetailsDestination.placeNameArg) { type = NavType.StringType },
                 navArgument(PlaceDetailsDestination.wikiEntitydArg) { type = NavType.StringType },
                 navArgument(PlaceDetailsDestination.thumbnailArg) { type = NavType.StringType },
-                navArgument(PlaceDetailsDestination.placeDescriptionArg) { type = NavType.StringType }
+                navArgument(PlaceDetailsDestination.placeDescriptionArg) { type = NavType.StringType },
             )) {
             PlaceDetails(onReturnClicked = { navController.popBackStack() })
         }
