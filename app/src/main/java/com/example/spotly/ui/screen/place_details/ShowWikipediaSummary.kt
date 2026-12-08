@@ -11,11 +11,9 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Article
-import androidx.compose.material.icons.filled.LocationOn
 import androidx.compose.material3.ElevatedCard
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -24,11 +22,12 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.spotly.data.model.WikipediaSummaryApiResponse
+import com.example.spotly.ui.screen.components.MapsButton
 
 @Composable
 fun ShowWikipediaSummary(
     modifier: Modifier = Modifier,
-    wikipediaSummary: WikipediaSummaryApiResponse,
+    wikipediaSummary: WikipediaSummaryApiResponse
 ) {
     ElevatedCard(
         modifier = modifier.fillMaxWidth(),
@@ -68,29 +67,12 @@ fun ShowWikipediaSummary(
             }
 
             wikipediaSummary.coordinates?.let { coords ->
-                Surface(
-                    shape = RoundedCornerShape(8.dp),
-                    color = MaterialTheme.colorScheme.surfaceVariant,
+                MapsButton(
+                    lat = coords.lat,
+                    lon = coords.lon,
+                    label = wikipediaSummary.title,
                     modifier = Modifier.padding(top = 4.dp)
-                ) {
-                    Row(
-                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Icon(
-                            imageVector = Icons.Default.LocationOn,
-                            contentDescription = null,
-                            tint = MaterialTheme.colorScheme.secondary,
-                            modifier = Modifier.size(16.dp)
-                        )
-                        Spacer(modifier = Modifier.width(4.dp))
-                        Text(
-                            text = "${coords.lat}, ${coords.lon}",
-                            style = MaterialTheme.typography.labelMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    }
-                }
+                )
             }
         }
     }

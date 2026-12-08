@@ -12,7 +12,9 @@ class NearbyPlacesWithThumbnailRepository(
 
     suspend fun getNearbyPlacesWithThumbnail(
         longitude: Double,
-        latitude: Double): List<NearbyPlaceWithThumbnail> {
+        latitude: Double,
+        appLanguage: String = "en"
+    ): List<NearbyPlaceWithThumbnail> {
         val nearbyPlaces = nearbyPlacesRepository.getNearbyPlaces(longitude, latitude)
         val nearbyPlacesWithThumbnail = nearbyPlaces.map { otmApiResponse ->
             val thumbnailUrl = if (otmApiResponse.wikiEntityId.isNotBlank()) {

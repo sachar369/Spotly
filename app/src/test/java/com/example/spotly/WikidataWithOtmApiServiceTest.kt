@@ -51,7 +51,7 @@ class WikidataWithOtmApiServiceTest {
         wikidataPictureRepository = WikidataPictureRepository(wikidataPictureApiService)
 
         val wikidataTitleApiService = wikidataRetrofit.create(com.example.spotly.data.network.api.WikidataTitleApiService::class.java)
-        val wikidataTitleRepository = com.example.spotly.data.repository.WikidataTitleRepository(wikidataTitleApiService)
+        val wikidataTitleRepository = com.example.spotly.data.repository.WikidataTitleRepository(wikidataTitleApiService, appLanguage = "en")
 
         nearbyPlacesWithThumbnailRepository = NearbyPlacesWithThumbnailRepository(
             otmRepository,

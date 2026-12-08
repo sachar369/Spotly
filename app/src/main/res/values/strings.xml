@@ -1,8 +1,8 @@
 <resources>
     <string name="app_name">Spotly</string>
-    <string name="location_not_found">Error while getting the current location</string>
-    <string name="unknown_error">Unknown error</string>
-    <string name="no_internet_connection">No internet connection</string>
+    <string name="location_not_found">Ooops, an error occurred while getting the current location</string>
+    <string name="unknown_error">Ooops, an unknown error occurred</string>
+    <string name="no_internet_connection">Seems like you are offline</string>
     <string name="location_permission_denied">Location permission was denied</string>
     <string name="request_location_permission_text">To ensure the app runs properly, you must grant permission for it to access the device\'s location</string>
     <string name="request_location_permission_button_text">Request permission</string>
@@ -13,8 +13,9 @@
     <string name="discover_interesting_locations">Discover interesting locations near your current position</string>
     <string name="km_away">%1$.1f km away</string>
     <string name="m_away">%1$d m away</string>
-    <string name="error_fetching_places">An error occurred while fetching places</string>str
-    <string name="no_wikipedia_summary">No Wikipedia summary available</string>"
+    <string name="error_fetching_places">Ooops, an error occurred while fetching places</string>str
+    <string name="no_wikipedia_summary">No Wikipedia summary in your language available</string>
     <string name="no_wikipedia_article">No Wikipedia article available</string>
     <string name="no_wikientityid">No Wikipedia Entity ID available</string>
+    <string name="open_in_maps">Open in Maps</string>
 </resources>
