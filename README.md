@@ -5,6 +5,8 @@ An Android app that shows sights worth visiting near you, based on your current 
 <p align="center">
   <img src="screenshots/first_screenshot.png" width="250" alt="Spotly screenshot 1">
   <img src="screenshots/second_screenshot.png" width="250" alt="Spotly screenshot 2">
+  <img src="screenshots/third_screenshot.png" width="250" alt="Spotly screenshot 3">
+
 </p>
 
 ## Features
@@ -12,6 +14,8 @@ An Android app that shows sights worth visiting near you, based on your current 
 - Detects the device's current location
 - Lists nearby sights (name, distance, image)
 - Place data from OpenTripMap, details and images from Wikipedia
+
+Note: This App is still in development and might not work as expected.
 
 ## Tech Stack
 
