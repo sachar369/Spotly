@@ -1,6 +1,7 @@
 package com.example.spotly.ui.screen.place_details.viewmodel
 
 import android.net.Uri
+import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import com.example.spotly.data.model.PreloadedPlaceData
@@ -8,6 +9,7 @@ import com.example.spotly.data.repository.WikidataTitleRepository
 import com.example.spotly.data.repository.WikipediaSummaryRepository
 import com.example.spotly.ui.screen.place_details.PlaceDetailsDestination
 import androidx.lifecycle.viewModelScope
+import com.example.spotly.R
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -50,7 +52,7 @@ class DetailsViewModel(
     suspend fun loadWikipediaSummary() {
         _wikipediaSummaryUiState.update { WikipediaSummaryUiState.Loading }
         if (wikiEntityId.isBlank()) {
-            _wikipediaSummaryUiState.update { WikipediaSummaryUiState.Error("Keine Wikidata-ID vorhanden") }
+            _wikipediaSummaryUiState.update { WikipediaSummaryUiState.Error(R.string.no_wikientityid) }
             return
         }
         try {
@@ -74,14 +76,14 @@ class DetailsViewModel(
                     }
                 } catch (_: Exception) {
                     _wikipediaSummaryUiState.update {
-                        WikipediaSummaryUiState.Error("Keine Wikipedia-Zusammenfassung verfügbar")
+                        WikipediaSummaryUiState.Error(R.string.no_wikipedia_summary)
                     }
                 }
             } else {
-                _wikipediaSummaryUiState.update { WikipediaSummaryUiState.Error("Kein Wikipedia-Artikel gefunden") }
+                _wikipediaSummaryUiState.update { WikipediaSummaryUiState.Error(R.string.no_wikipedia_article) }
             }
         } catch (e: Exception) {
-            _wikipediaSummaryUiState.update { WikipediaSummaryUiState.Error(e.message ?: "Fehler beim Laden") }
+            _wikipediaSummaryUiState.update { WikipediaSummaryUiState.Error(R.string.wikipedia_api_error) }
         }
     }
 }

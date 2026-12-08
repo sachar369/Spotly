@@ -36,7 +36,7 @@ class WikidataTitleApiServiceTest {
 
     @Test
     fun testWikidataTitleApiService(): Unit = runBlocking {
-        val wikidataResponse = wikidataTitleRepository.getWikidata("Q573322")
+        val wikidataResponse = wikidataTitleRepository.getWikidata("Q573322", language = "en")
         assert(wikidataResponse.entities["Q573322"] != null)
 
         println(wikidataResponse)

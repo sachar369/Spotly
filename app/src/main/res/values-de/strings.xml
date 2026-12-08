@@ -3,6 +3,7 @@
     <string name="app_name">Spotly</string>
     <string name="location_not_found">Fehler beim Laden des Standortes</string>
     <string name="unknown_error">Unbekannter Fehler</string>
+    <string name="no_internet_connection">Keine Internetverbindung</string>
     <string name="location_permission_denied">Die Zugriffserlaubnis auf den Standort wurde abgelehnt</string>
     <string name="request_location_permission_text">Damit die App zuverlässig läuft, muss der Standort Zugriff angefordert werden</string>
     <string name="request_location_permission_button_text">Standort Zugriff erlauben</string>
@@ -14,5 +15,8 @@
     <string name="km_away">%1$.1f km entfernt</string>
     <string name="m_away">%1$d m entfernt</string>
     <string name="error_fetching_places">Ein Fehler ist beim Laden der Orte aufgetreten</string>
+    <string name="no_wikipedia_summary">Keine Wikipedia-Zusammenfassung verfügbar</string>
+    <string name="no_wikipedia_article">Kein Wikipedia-Artikel verfügbar</string>
+    <string name="no_wikientityid">Keine Wikidata-ID vorhanden</string>
 
 </resources>

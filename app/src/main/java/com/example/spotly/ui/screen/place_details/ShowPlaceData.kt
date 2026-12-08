@@ -45,6 +45,8 @@ import com.example.spotly.R
 import com.example.spotly.data.model.PreloadedPlaceData
 import com.example.spotly.ui.screen.place_details.viewmodel.WikipediaSummaryUiState
 
+import androidx.compose.foundation.layout.statusBarsPadding
+
 @Composable
 fun ShowPlaceData(
     modifier: Modifier = Modifier,
@@ -59,12 +61,12 @@ fun ShowPlaceData(
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
     ) {
-        // Hero Image Header
         Box(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(280.dp)
         ) {
+            /// Thumbnail
             if (preloadedPlaceData.thumbnailUrl.isNotBlank()) {
                 AsyncImage(
                     model = ImageRequest.Builder(context)
@@ -85,7 +87,7 @@ fun ShowPlaceData(
                             Brush.verticalGradient(
                                 colors = listOf(
                                     Color.Transparent,
-                                    MaterialTheme.colorScheme.background.copy(alpha = 0.85f),
+                                    MaterialTheme.colorScheme.background.copy(alpha = 0.75f),
                                     MaterialTheme.colorScheme.background
                                 )
                             )
@@ -110,7 +112,8 @@ fun ShowPlaceData(
             // Back Button Overlay
             Surface(
                 modifier = Modifier
-                    .padding(top = 20.dp, start = 16.dp)
+                    .statusBarsPadding()
+                    .padding(top = 12.dp, start = 16.dp)
                     .align(Alignment.TopStart),
                 shape = CircleShape,
                 color = MaterialTheme.colorScheme.surface.copy(alpha = 0.85f),
@@ -119,7 +122,7 @@ fun ShowPlaceData(
                 IconButton(onClick = onReturnClicked) {
                     Icon(
                         imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                        contentDescription = "Zurück",
+                        contentDescription = "Back",
                         tint = MaterialTheme.colorScheme.onSurface
                     )
                 }
@@ -183,7 +186,7 @@ fun ShowPlaceData(
                             )
                             Spacer(modifier = Modifier.width(12.dp))
                             Text(
-                                text = wikipediaSummaryUiState.error,
+                                text = stringResource(wikipediaSummaryUiState.error),
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = MaterialTheme.colorScheme.onErrorContainer
                             )

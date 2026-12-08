@@ -23,7 +23,7 @@ fun PlaceDetails(
         ShowPlaceData(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(innerPadding),
+                .padding(bottom = innerPadding.calculateBottomPadding()),
             preloadedPlaceData = viewModel.preloadedPlaceData,
             wikipediaSummaryUiState = wikipediaSummaryUiState,
             onReturnClicked = onReturnClicked
